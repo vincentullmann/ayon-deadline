@@ -15,8 +15,14 @@ if typing.TYPE_CHECKING:
     from typing import Union, Self
 
 
+# Generic family marking an instance as farm destined. Any host or studio
+# addon can add it to an instance's families to opt into the global Deadline
+# plugins without having to extend `FARM_FAMILIES`.
+FARM_FAMILY = "farm"
+
 # describes list of product typed used for plugin filtering for farm publishing
 FARM_FAMILIES = [
+    FARM_FAMILY,
     "render", "render.farm", "render.frames_farm",
     "prerender", "prerender.farm", "prerender.frames_farm",
     "renderlayer", "imagesequence", "image",
