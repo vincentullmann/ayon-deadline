@@ -61,6 +61,14 @@ class DeadlineSettings(BaseSettingsModel):
         title="System Deadline Webservice Info",
         scope=["studio"],
     )
+    webservice_timeout: int = SettingsField(
+        10,
+        title="Webservice timeout",
+        ge=1,
+        scope=["studio"],
+        description="Seconds to wait for a response from the Deadline "
+                    "webservice, eg. when submitting a job.",
+    )
 
     # name(key) of selected server for project
     deadline_server: str = SettingsField(
@@ -96,6 +104,7 @@ DEFAULT_VALUES = {
 
         }
     ],
+    "webservice_timeout": 10,
     "deadline_server": "default",
     "publish": DEFAULT_DEADLINE_PLUGINS_SETTINGS
 }

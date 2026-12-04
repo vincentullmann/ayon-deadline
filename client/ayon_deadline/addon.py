@@ -124,6 +124,7 @@ class DeadlineAddon(AYONAddon, IPluginPaths):
             ))
 
         self.deadline_servers_info = deadline_servers_info
+        self.webservice_timeout = deadline_settings["webservice_timeout"]
 
         self._local_settings_cache = CacheItem(lifetime=60)
 
@@ -239,7 +240,7 @@ class DeadlineAddon(AYONAddon, IPluginPaths):
         response = requests.post(
             f"{con_info.url}/api/jobs",
             json=payload,
-            timeout=10,
+            timeout=self.webservice_timeout,
             auth=con_info.auth,
             verify=con_info.verify
         )
