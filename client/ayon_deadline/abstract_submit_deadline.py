@@ -27,6 +27,7 @@ from ayon_core.pipeline.publish.lib import (
 )
 from ayon_core.pipeline.farm.tools import iter_expected_files
 from ayon_core.lib import is_in_tests
+from ayon_core.settings import get_studio_settings
 from ayon_deadline.lib import PublishDeadlineJobInfo
 
 JSONDecodeError = getattr(json.decoder, "JSONDecodeError", ValueError)
@@ -48,8 +49,7 @@ def requests_post(*args, **kwargs):
     auth = kwargs.get("auth")
     if auth:
         kwargs["auth"] = tuple(auth)  # explicit cast to tuple
-    # add 10sec timeout before bailing out
-    kwargs['timeout'] = 10
+    kwargs["timeout"] = get_studio_settings()["deadline"]["webservice_timeout"]
     return requests.post(*args, **kwargs)
 
 
@@ -69,8 +69,7 @@ def requests_get(*args, **kwargs):
     auth = kwargs.get("auth")
     if auth:
         kwargs["auth"] = tuple(auth)
-    # add 10sec timeout before bailing out
-    kwargs['timeout'] = 10
+    kwargs["timeout"] = get_studio_settings()["deadline"]["webservice_timeout"]
     return requests.get(*args, **kwargs)
 
 
